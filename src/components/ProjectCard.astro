@@ -2,9 +2,9 @@
 interface Props {
     title: string;
     description: string;
-    date_begin: string;
+    date_begin?: string;
     date_end?: string;
-    image_url: string;
+    image_url?: string;
     link: string;
     tags?: string[];
 }
@@ -20,9 +20,13 @@ const {
 ---
 
 <article class="project-card">
-    <div class="preview">
-        <img src={image_url} alt="" />
-    </div>
+    {
+        image_url && (
+            <div class="preview">
+                <img src={image_url} alt="" />
+            </div>
+        )
+    }
 
     <div class="details">
         <h3>
@@ -38,10 +42,13 @@ const {
                 ))}
             </ul>
         )}
-        <p class="dates">
-            {date_begin}
-            {date_end ? ` - ${date_end}` : ""}
-        </p>
+        {(date_begin || date_end) && (
+            <p class="dates">
+                {date_begin}
+                {date_begin && date_end ? " - " : ""}
+                {date_end}
+            </p>
+        )}
     </div>
 </article>
 
