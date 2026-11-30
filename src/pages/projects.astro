@@ -1,10 +1,27 @@
 ---
+import ProjectCard from "../components/ProjectCard.astro";
+import ProjectGrid from "../components/ProjectGrid.astro";
+import { projects } from "../data/projects";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout>
-    <h1>
-        <em>Projects:</em>
-    </h1>
-    <h2>Under construction...</h2>
+<BaseLayout title="Projects — chrstncrrnd">
+    <main class="projects-page">
+        <h1 class="projects-heading">Projects</h1>
+        <ProjectGrid>
+            {projects.map((project) => <ProjectCard {...project} />)}
+        </ProjectGrid>
+    </main>
 </BaseLayout>
+
+<style>
+    .projects-page {
+        padding-bottom: 2rem;
+    }
+
+    .projects-heading {
+        margin: 0 0 1.5rem;
+        font-size: clamp(1.75rem, 4vw, 2.25rem);
+        line-height: 1.1;
+    }
+</style>

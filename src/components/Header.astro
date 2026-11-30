@@ -84,6 +84,20 @@
         text-decoration-color: var(--accent-color);
         text-underline-offset: 0.2em;
     }
+
+    @media (max-width: 360px) {
+        .container {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .right {
+            width: 100%;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+    }
 </style>
 
 <div class="container">

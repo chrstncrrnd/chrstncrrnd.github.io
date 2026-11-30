@@ -265,27 +265,33 @@ const postContent = (await Astro.props.compiledContent()).replace(
         margin: 0 0 1.35em;
     }
 
-    /*.post-content :global(h2),
+    .post-content :global(h1),
+    .post-content :global(h2),
     .post-content :global(h3),
     .post-content :global(h4) {
         scroll-margin-top: 2rem;
         line-height: 1.2;
     }
 
+    .post-content :global(h1) {
+        margin: 1.5em 0 0.5em;
+        font-size: 2em;
+    }
+
     .post-content :global(h2) {
-        margin: 2.25em 0 0.65em;
+        margin: 1em 0 0.5em;
         font-size: 1.75rem;
     }
 
     .post-content :global(h3) {
-        margin: 1.75em 0 0.55em;
+        margin: 1.25em 0 0.5em;
         font-size: 1.35rem;
     }
 
     .post-content :global(h4) {
-        margin: 1.5em 0 0.5em;
+        margin: 1em 0 0.5em;
         font-size: 1.15rem;
-    }*/
+    }
 
     .post-content :global(a) {
         color: inherit;

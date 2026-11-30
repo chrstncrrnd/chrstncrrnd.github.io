@@ -33,40 +33,49 @@ const posts = Object.entries(postFiles)
     .slice(0, limit);
 ---
 
-{
-    posts.length > 0 ? (
-        <ul class="post-list">
-            {posts.map((post) => (
-                <li>
-                    <time>{post.creation}</time>
-                    <article class="post-card">
-                        <h2>
-                            <a href={post.href}>{post.title}</a>
-                        </h2>
-                        {post.description && (
-                            <p class="description">{post.description}</p>
-                        )}
-                        {post.tags.length > 0 && (
-                            <ul class="tags" aria-label="Tags">
-                                {post.tags.map((tag) => (
-                                    <li>{tag}</li>
-                                ))}
-                            </ul>
-                        )}
-                    </article>
-                </li>
-            ))}
-        </ul>
-    ) : (
-        <em>Nothing here yet...</em>
-    )
-}
+<div class="post-list-wrapper">
+    {
+        posts.length > 0 ? (
+            <ul class="post-list">
+                {posts.map((post) => (
+                    <li>
+                        <time>{post.creation}</time>
+                        <article class="post-card">
+                            <h2>
+                                <a href={post.href}>{post.title}</a>
+                            </h2>
+                            {post.description && (
+                                <p class="description">{post.description}</p>
+                            )}
+                            {post.tags.length > 0 && (
+                                <ul class="tags" aria-label="Tags">
+                                    {post.tags.map((tag) => (
+                                        <li>{tag}</li>
+                                    ))}
+                                </ul>
+                            )}
+                        </article>
+                    </li>
+                ))}
+            </ul>
+        ) : (
+            <em>Nothing here yet...</em>
+        )
+    }
+</div>
 
 <style>
+    .post-list-wrapper {
+        position: relative;
+        left: 50%;
+        width: min(59.5rem, calc(100vw - 3rem));
+        transform: translateX(-50%);
+    }
+
     .post-list {
         display: grid;
-        width: 125%;
-        margin: 0.75rem -12.5% 0;
+        width: 100%;
+        margin: 0.75rem 0 0;
         padding: 0;
         list-style: none;
     }
@@ -140,11 +149,6 @@ const posts = Object.entries(postFiles)
     }
 
     @media (max-width: 640px) {
-        .post-list {
-            width: 100%;
-            margin-inline: 0;
-        }
-
         .post-list > li {
             grid-template-columns: 1fr;
             gap: 0.35rem;
