@@ -139,7 +139,7 @@ static inline uint64_t pagetable_root_2_satp(uint64_t page_table_root) {
 The register is written to using the `csrw` instruction. The following is
 some assembly to do that, where `a0` contains the value computed using the above
 function: 
-```assembly 
+```riscv
 csrw satp, a0
 sfence.vma zero, zero # Flush the TLB
 ```

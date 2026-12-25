@@ -7,6 +7,7 @@ import BaseLayout from "./BaseLayout.astro";
 
 type Props = MarkdownLayoutProps<{
     title: string;
+    description?: string;
     creation: string;
     latest_edit?: string;
 }>;
@@ -84,7 +85,11 @@ const postContent = (await Astro.props.compiledContent()).replace(
 );
 ---
 
-<BaseLayout title={`${frontmatter.title} — chrstncrrnd`}>
+<BaseLayout
+    title={`${frontmatter.title} — chrstncrrnd`}
+    description={frontmatter.description}
+    type="article"
+>
     <article class="post">
         <header class="post-header">
             <a class="back-link" href="/posts">
@@ -350,12 +355,12 @@ const postContent = (await Astro.props.compiledContent()).replace(
         border-radius: 0.25rem;
         background: color-mix(
             in srgb,
-            var(--accent-color) 4%,
+            var(--text-color) 4%,
             var(--page-background)
         );
         padding: 1.1rem 1.25rem;
         line-height: 1.2;
-        font-family: "JetBrains Mono", monospace !important;
+        font-family: "JetBrains Mono", monospace;
         font-feature-settings:
             "liga" 1,
             "calt" 1;
@@ -367,7 +372,16 @@ const postContent = (await Astro.props.compiledContent()).replace(
         background: transparent;
         padding: 0;
         font-size: 0.9em;
-        font-family: "JetBrains Mono", monospace !important;
+    }
+
+    .post-content :global(.astro-code),
+    .post-content :global(.astro-code span) {
+        color: var(--shiki-light);
+    }
+
+    :global([data-theme="dark"]) .post-content :global(.astro-code),
+    :global([data-theme="dark"]) .post-content :global(.astro-code span) {
+        color: var(--shiki-dark);
     }
 
     .post-content :global(hr) {

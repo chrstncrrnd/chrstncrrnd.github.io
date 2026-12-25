@@ -92,41 +92,45 @@
             gap: 0.75rem;
         }
 
-        .right {
+        nav {
             width: 100%;
+        }
+
+        .right {
             justify-content: space-between;
             gap: 0.75rem;
         }
     }
 </style>
 
-<div class="container">
+<header class="container">
     <a class="left" href="/">
         chrstncrrnd
     </a>
-    <ul class="right">
-        <li>
-            <a href="/posts">Posts</a>
-        </li>
-        <li>
-            <a href="/projects">Projects</a>
-        </li>
-        <li class="theme-divider" aria-hidden="true"></li>
-        <li>
-            <button
-                class="theme-toggle"
-                type="button"
-                aria-label="Switch to dark theme"
-                aria-pressed="false"
-            >
-                <span class="track" aria-hidden="true">
-                    <span class="thumb"></span>
-                </span>
-                <span class="theme-label">Light</span>
-            </button>
-        </li>
-    </ul>
-</div>
+    <nav aria-label="Main">
+        <ul class="right">
+            <li>
+                <a href="/posts">Posts</a>
+            </li>
+            <li>
+                <a href="/projects">Projects</a>
+            </li>
+            <li class="theme-divider" aria-hidden="true"></li>
+            <li>
+                <button
+                    class="theme-toggle"
+                    type="button"
+                    aria-label="Switch to dark theme"
+                >
+                    <span class="track" aria-hidden="true">
+                        <span class="thumb"></span>
+                    </span>
+                    <span class="theme-label">Light</span>
+                </button>
+            </li>
+        </ul>
+    </nav>
+</header>
 
 <hr class="sep" />
 
@@ -143,7 +147,6 @@
             return;
 
         const isDark = theme === "dark";
-        toggle.setAttribute("aria-pressed", String(isDark));
         toggle.setAttribute(
             "aria-label",
             isDark ? "Switch to light theme" : "Switch to dark theme",

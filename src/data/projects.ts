@@ -1,9 +1,15 @@
+import type { ImageMetadata } from "astro";
+import cOsThumb from "../assets/c_os_thumb.png";
+import e2eeThumb from "../assets/e2ee_thumb.png";
+import groupAppThumb from "../assets/group_app_thumb.png";
+import symDiffThumb from "../assets/sym_diff_thumb.png";
+
 export interface Project {
     title: string;
     description: string;
     date_begin?: string;
     date_end?: string;
-    image_url?: string;
+    image?: ImageMetadata;
     link: string;
     tags: string[];
 }
@@ -14,7 +20,7 @@ const symDiff: Project = {
         "A symbolic differentiation engine written in Rust. Uses Rust's metaprogramming system to generate differentiation rules based on declarative statements.",
     date_begin: "April",
     date_end: "August 2026",
-    image_url: "/images/sym_diff_thumb.png",
+    image: symDiffThumb,
     link: "https://github.com/chrstncrrnd/sym_diff",
     tags: ["Rust", "Metaprogramming", "Calculus", "Compilers"],
 };
@@ -25,7 +31,7 @@ const cOs: Project = {
         "Operating system for the RISC-V ISA. Uses Sv39 virtual paging. Currently under development :)",
     date_begin: "November 2026",
     date_end: "Ongoing",
-    image_url: "/images/c_os_thumb.png",
+    image: cOsThumb,
     link: "https://github.com/chrstncrrnd/c_os",
     tags: ["OS", "C", "Embedded"],
 };
@@ -36,7 +42,7 @@ const e2eeChat: Project = {
         "End-to-end encrypted real-time chat app. Using a TLS-inspired key exchange and packet protocol.",
     date_begin: "October 2025",
     date_end: "January 2026",
-    image_url: "/images/e2ee_thumb.png",
+    image: e2eeThumb,
     link: "https://github.com/chrstncrrnd/E2EE-Chat",
     tags: ["Cryptography", "Python", "Sockets"],
 };
@@ -46,7 +52,7 @@ const groupApp: Project = {
     description: "Social network built around the friend group.",
     date_begin: "March 2023",
     date_end: "October 2024",
-    image_url: "/images/group_app_thumb.png",
+    image: groupAppThumb,
     link: "https://github.com/chrstncrrnd/group_app",
     tags: ["Dart", "Flutter", "Firebase"],
 };

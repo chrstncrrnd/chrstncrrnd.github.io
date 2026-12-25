@@ -26,16 +26,22 @@ frameworks or content infrastructure when the current static setup is enough.
 - `src/pages/posts.astro`: chronological post archive.
 - `src/pages/posts/*.md`: individual Markdown posts. The filename becomes the
   route slug (for example `posts/example.md` becomes `/posts/example`).
-- `src/pages/projects.astro`: projects route; currently a placeholder.
+- `src/pages/projects.astro`: grid of all projects.
+- `src/pages/404.astro`: not-found page, served by GitHub Pages.
+- `src/data/projects.ts`: project data. `featuredProjects` appear on the homepage;
+  `projects` is the full list.
 - `src/components/PostList.astro`: discovers, sorts, optionally limits, and
   renders post summaries. Both the homepage and archive use this component.
 - `src/components/ProjectCard.astro` and `ProjectGrid.astro`: reusable project
   presentation.
 - `src/components/Header.astro` and `Footer.astro`: site-wide navigation,
   theme toggle, and footer.
-- `src/layouts/BaseLayout.astro`: global document shell and theme variables.
+- `src/layouts/BaseLayout.astro`: global document shell, `<main>` wrapper, page
+  metadata and theme variables. Pass a `title` and, where possible, a
+  `description` (used for search results and link previews).
 - `src/layouts/PostLayout.astro`: layout for Markdown articles.
-- `public/images/`: project thumbnail assets; `public/`: other static assets.
+- `src/assets/`: project thumbnails, imported by `projects.ts` and optimized by
+  Astro's `<Image>`; `public/`: static assets served unchanged.
 
 ## Blog posts
 

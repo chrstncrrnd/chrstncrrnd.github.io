@@ -6,8 +6,11 @@ import { featuredProjects } from "../data/projects";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="chrstncrrnd">
-    <main class="introduction">
+<BaseLayout
+    title="chrstncrrnd"
+    description="Christian's blog and projects: low-level software engineering, theoretical computer science, and pure mathematics."
+>
+    <div class="introduction">
         <h1>Hi, I'm Christian</h1>
         <p>
             I'm a mathematics and computer science student interested in
@@ -21,7 +24,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             collect my miscellaneous ideas. Hopefully you find something
             interesting/useful!
         </p>
-    </main>
+    </div>
     <div>
         <h2>
             1 - <em>Featured Projects</em>

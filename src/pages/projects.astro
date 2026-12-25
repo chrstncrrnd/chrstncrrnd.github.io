@@ -5,13 +5,16 @@ import { projects } from "../data/projects";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="Projects — chrstncrrnd">
-    <main class="projects-page">
+<BaseLayout
+    title="Projects — chrstncrrnd"
+    description="Software projects by chrstncrrnd."
+>
+    <div class="projects-page">
         <h1 class="projects-heading">Projects</h1>
         <ProjectGrid>
             {projects.map((project) => <ProjectCard {...project} />)}
         </ProjectGrid>
-    </main>
+    </div>
 </BaseLayout>
 
 <style>

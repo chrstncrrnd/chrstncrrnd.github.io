@@ -2,7 +2,15 @@
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import "computer-modern/cmu-serif.css";
-const { title } = Astro.props;
+
+interface Props {
+    title: string;
+    description?: string;
+    type?: "website" | "article";
+}
+
+const { title, description, type = "website" } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <style is:global>
@@ -24,13 +32,10 @@ const { title } = Astro.props;
         --accent-color: #e3b46d;
     }
 
-    * {
-        font-family: "CMU Serif";
-    }
-
     body {
         min-height: 100vh;
         margin: 0;
+        font-family: "CMU Serif", serif;
         background: var(--page-background);
         color: var(--text-color);
         transition:
@@ -54,7 +59,7 @@ const { title } = Astro.props;
         flex-direction: column;
     }
 
-    .page > article {
+    .page > main {
         flex: 1;
         width: 80%;
         margin-inline: auto;
@@ -65,7 +70,7 @@ const { title } = Astro.props;
             padding-inline: 1.5rem;
         }
 
-        .page > article {
+        .page > main {
             width: 100%;
         }
     }
@@ -77,6 +82,17 @@ const { title } = Astro.props;
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <title>{title}</title>
+        {description && <meta name="description" content={description} />}
+        <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:title" content={title} />
+        {
+            description && (
+                <meta property="og:description" content={description} />
+            )
+        }
+        <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:type" content={type} />
+        <meta property="og:site_name" content="chrstncrrnd" />
         <script is:inline>
             let storedTheme = null;
             try {
@@ -97,9 +113,9 @@ const { title } = Astro.props;
     <body>
         <div class="page">
             <Header />
-            <article>
+            <main>
                 <slot /> <!-- your content is injected here -->
-            </article>
+            </main>
             <Footer />
         </div>
     </body>
