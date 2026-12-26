@@ -66,13 +66,16 @@ const { title, description, date_begin, date_end, link, tags, snippet } =
 
     .snippet {
         overflow: hidden;
-        padding: 1rem 1.25rem 1.25rem;
+        padding: 1.6em 1.25rem;
         border-bottom: 1px solid var(--divider-color);
-        background: color-mix(
-            in srgb,
-            var(--text-color) 4%,
-            var(--page-background)
-        );
+        /* Graph paper: squares match the line height, so code sits in the rows. */
+        --grid-line: color-mix(in srgb, var(--text-color) 6%, transparent);
+        background:
+            linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 1.6em
+                1.6em,
+            linear-gradient(90deg, var(--grid-line) 1px, transparent 1px)
+                1.25rem 0 / 1.6em 1.6em,
+            color-mix(in srgb, var(--text-color) 4%, var(--page-background));
         font-family: "JetBrains Mono", monospace;
         /* Shrinks on narrow cards so 40 characters always fit. */
         font-size: min(0.8rem, 3.5cqi);
@@ -81,15 +84,13 @@ const { title, description, date_begin, date_end, link, tags, snippet } =
 
     .file {
         display: block;
-        margin-bottom: 0.75rem;
+        margin-bottom: 1.6em;
         color: var(--muted-text-color);
     }
 
-    .snippet :global(pre) {
-        margin: 0;
-    }
-
+    .snippet :global(pre),
     .snippet :global(code) {
+        margin: 0;
         font: inherit;
     }
 
