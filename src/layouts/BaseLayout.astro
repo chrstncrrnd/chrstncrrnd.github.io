@@ -48,6 +48,16 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
         outline-offset: 3px;
     }
 
+    .astro-code,
+    .astro-code span {
+        color: var(--shiki-light);
+    }
+
+    [data-theme="dark"] .astro-code,
+    [data-theme="dark"] .astro-code span {
+        color: var(--shiki-dark);
+    }
+
     .page {
         width: 100%;
         max-width: 1000px;

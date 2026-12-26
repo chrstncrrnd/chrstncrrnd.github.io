@@ -322,16 +322,6 @@ const postContent = (await Astro.props.compiledContent()).replace(
         font-size: 0.9em;
     }
 
-    .post-content :global(.astro-code),
-    .post-content :global(.astro-code span) {
-        color: var(--shiki-light);
-    }
-
-    :global([data-theme="dark"]) .post-content :global(.astro-code),
-    :global([data-theme="dark"]) .post-content :global(.astro-code span) {
-        color: var(--shiki-dark);
-    }
-
     .post-content :global(hr) {
         border: 0;
         border-top: 1px solid var(--divider-color);

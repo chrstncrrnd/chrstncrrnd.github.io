@@ -1,47 +1,39 @@
 ---
-import type { ImageMetadata } from "astro";
-import { Image } from "astro:assets";
+import "@fontsource/jetbrains-mono/400.css";
+import { Code } from "astro:components";
+import type { Project } from "../data/projects";
 
-interface Props {
-    title: string;
-    description: string;
-    date_begin?: string;
-    date_end?: string;
-    image?: ImageMetadata;
-    link: string;
-    tags?: string[];
-}
-const {
-    title,
-    description,
-    date_begin,
-    date_end,
-    image,
-    link,
-    tags = [],
-} = Astro.props;
+type Props = Project;
+
+const { title, description, date_begin, date_end, link, tags, snippet } =
+    Astro.props;
 ---
 
 <article class="project-card">
-    {
-        image && (
-            <div class="preview">
-                <Image
-                    src={image}
-                    alt=""
-                    widths={[500, 800, 1000]}
-                    sizes="(max-width: 32rem) 100vw, 500px"
-                />
-            </div>
-        )
-    }
+    <!-- Decorative: inert keeps it out of the tab order and screen readers. -->
+    <div class="snippet" inert>
+        <span class="file">{snippet.file}</span>
+        <Code
+            code={snippet.code}
+            lang={snippet.lang}
+            themes={{ light: "github-light", dark: "github-dark-default" }}
+            defaultColor={false}
+        />
+    </div>
 
     <div class="details">
-        <h3>
-            <a href={link} target="_blank" rel="noopener noreferrer">
-                {title}
-            </a>
-        </h3>
+        <div class="heading">
+            <h3>
+                <a href={link} target="_blank" rel="noopener noreferrer">
+                    {title}
+                </a>
+            </h3>
+            {(date_begin || date_end) && (
+                <span class="dates">
+                    {[date_begin, date_end].filter(Boolean).join(" - ")}
+                </span>
+            )}
+        </div>
         <p>{description}</p>
         {tags.length > 0 && (
             <ul class="tags" aria-label="Technologies">
@@ -50,24 +42,17 @@ const {
                 ))}
             </ul>
         )}
-        {(date_begin || date_end) && (
-            <p class="dates">
-                {date_begin}
-                {date_begin && date_end ? " - " : ""}
-                {date_end}
-            </p>
-        )}
     </div>
 </article>
 
 <style>
     .project-card {
-        width: 100%;
+        position: relative;
+        container-type: inline-size;
+        display: flex;
+        flex-direction: column;
         min-width: 0;
-        overflow: hidden;
         border: 1px solid var(--divider-color);
-        /*border-radius: 0.35rem;*/
-        background: var(--page-background);
         transition: border-color 180ms ease;
     }
 
@@ -79,28 +64,54 @@ const {
         );
     }
 
-    .preview {
-        position: relative;
-        aspect-ratio: 16 / 9;
+    .snippet {
         overflow: hidden;
-        background: var(--divider-color);
+        padding: 1.6em 1.25rem;
+        border-bottom: 1px solid var(--divider-color);
+        /* Graph paper: squares match the line height, so code sits in the rows. */
+        --grid-line: color-mix(in srgb, var(--text-color) 6%, transparent);
+        background:
+            linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 1.6em
+                1.6em,
+            linear-gradient(90deg, var(--grid-line) 1px, transparent 1px)
+                1.25rem 0 / 1.6em 1.6em,
+            color-mix(in srgb, var(--text-color) 4%, var(--page-background));
+        font-family: "JetBrains Mono", monospace;
+        /* Shrinks on narrow cards so 40 characters always fit. */
+        font-size: min(0.8rem, 3.5cqi);
+        line-height: 1.6;
     }
 
-    .preview img {
-        position: absolute;
-        inset: 0;
+    .file {
         display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
+        margin-bottom: 1.6em;
+        color: var(--muted-text-color);
+    }
+
+    .snippet :global(pre),
+    .snippet :global(code) {
+        margin: 0;
+        font: inherit;
     }
 
     .details {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
         padding: 1.25rem;
     }
 
+    .heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.25rem 1rem;
+        margin-bottom: 0.55rem;
+    }
+
     h3 {
-        margin: 0 0 0.55rem;
+        margin: 0;
         font-size: 1.35rem;
         line-height: 1.2;
     }
@@ -110,10 +121,22 @@ const {
         text-decoration: none;
     }
 
-    h3 a:hover {
+    /* Stretch the title link over the whole card. */
+    h3 a::after {
+        position: absolute;
+        inset: 0;
+        content: "";
+    }
+
+    .project-card:hover h3 a {
         text-decoration: underline;
         text-decoration-color: var(--accent-color);
         text-underline-offset: 0.2em;
+    }
+
+    .dates {
+        color: var(--muted-text-color);
+        font-size: 0.8rem;
     }
 
     p {
@@ -126,8 +149,8 @@ const {
         display: flex;
         flex-wrap: wrap;
         gap: 0;
-        margin: 1rem 0 0;
-        padding: 0;
+        margin: auto 0 0;
+        padding: 1rem 0 0;
         list-style: none;
     }
 
@@ -141,11 +164,5 @@ const {
     .tags li:not(:last-child)::after {
         content: "\00a0\00b7\00a0";
         font-style: normal;
-    }
-
-    .dates {
-        margin-top: 0.65rem;
-        color: var(--muted-text-color);
-        font-size: 0.8rem;
     }
 </style>

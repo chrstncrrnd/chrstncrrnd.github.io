@@ -29,7 +29,8 @@ frameworks or content infrastructure when the current static setup is enough.
 - `src/pages/projects.astro`: grid of all projects.
 - `src/pages/404.astro`: not-found page, served by GitHub Pages.
 - `src/data/projects.ts`: project data. `featuredProjects` appear on the homepage;
-  `projects` is the full list.
+  `projects` is the full list. Each project has a `snippet`: real code from its
+  repo, 6 lines of at most 40 characters, highlighted on its card.
 - `src/components/PostList.astro`: discovers, sorts, optionally limits, and
   renders post summaries. Both the homepage and archive use this component.
 - `src/components/ProjectCard.astro` and `ProjectGrid.astro`: reusable project
@@ -40,8 +41,7 @@ frameworks or content infrastructure when the current static setup is enough.
   metadata and theme variables. Pass a `title` and, where possible, a
   `description` (used for search results and link previews).
 - `src/layouts/PostLayout.astro`: layout for Markdown articles.
-- `src/assets/`: project thumbnails, imported by `projects.ts` and optimized by
-  Astro's `<Image>`; `public/`: static assets served unchanged.
+- `public/`: static assets served unchanged.
 
 ## Blog posts
 

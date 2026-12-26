@@ -10,7 +10,7 @@ export default defineConfig({
       remarkPlugins: [remarkMath],
       rehypePlugins: [rehypeKatex],
     }),
-    // Colours are applied per site theme in PostLayout.astro.
+    // Colours are applied per site theme in BaseLayout.astro.
     shikiConfig: {
       themes: { light: 'github-light', dark: 'github-dark-default' },
       defaultColor: false,
